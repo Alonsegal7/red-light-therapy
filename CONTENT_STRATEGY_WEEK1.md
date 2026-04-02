@@ -344,7 +344,7 @@ ACTION NEEDED
 | Component | URL | Notes |
 |-----------|-----|-------|
 | Content Board | https://my596300.monday.com/boards/5094057524 | Monday.com |
-| Landing Page | [Vercel URL - deploy pending] | /projects/red-light-therapy |
+| Landing Page | https://red-light-therapy-five.vercel.app | /projects/red-light-therapy |
 | Payment | Stripe checkout | Replace href in index.html |
 | Funnel Diagram | funnel.excalidraw | Drag to excalidraw.com |
 
