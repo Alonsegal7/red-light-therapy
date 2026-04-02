@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🔴 Red Light Therapy Panel – Heal Faster, Feel Better</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red: #ff3b30;
+      --red-glow: rgba(255, 59, 48, 0.35);
+      --red-soft: rgba(255, 59, 48, 0.12);
+      --dark: #0d0808;
+      --dark2: #1a0f0f;
+      --text: #f5e8e8;
+      --muted: #b09090;
+    }
+
+    body {
+      background: var(--dark);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      min-height: 100vh;
+    }
+
+    /* ── HERO ─────────────────────────────────────── */
+    .hero {
+      background: radial-gradient(ellipse at top center, rgba(255,59,48,0.18) 0%, var(--dark) 70%);
+      padding: 70px 24px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(255,59,48,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--red-soft);
+      border: 1px solid rgba(255,59,48,0.45);
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 9vw, 4rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #fff 0%, #ff6b6b 50%, #cc2200 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 36px;
+      line-height: 1.6;
+    }
+
+    /* ── HERO IMAGE ───────────────────────────────── */
+    .hero-img-wrap {
+      position: relative;
+      max-width: 560px;
+      margin: 0 auto 40px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 0 80px rgba(255,59,48,0.25), 0 0 0 1px rgba(255,59,48,0.2);
+    }
+
+    .hero-img-wrap img {
+      width: 100%;
+      display: block;
+      border-radius: 20px;
+    }
+
+    .hero-img-placeholder {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: linear-gradient(145deg, #2a1010, #3a1515);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      border-radius: 20px;
+      font-size: 3rem;
+    }
+
+    .hero-img-placeholder span {
+      font-size: 1rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* ── CTA ──────────────────────────────────────── */
+    .cta-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #ff3b30 0%, #cc1a10 100%);
+      color: white;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      padding: 18px 52px;
+      border-radius: 100px;
+      text-decoration: none;
+      box-shadow: 0 8px 30px rgba(255,59,48,0.45), 0 0 0 1px rgba(255,59,48,0.3);
+      transition: transform 0.15s, box-shadow 0.15s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(255,59,48,0.55);
+    }
+
+    .price-note {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .price-note strong {
+      color: var(--text);
+    }
+
+    /* ── PHOTO CAROUSEL ───────────────────────────── */
+    .section {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 60px 24px;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 28px;
+      text-align: center;
+      background: linear-gradient(90deg, #fff, #ff6b6b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .carousel {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .carousel-item {
+      aspect-ratio: 1;
+      background: linear-gradient(145deg, #2a1010, #3d1a1a);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      border: 1px solid rgba(255,59,48,0.15);
+      overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .carousel-item:hover {
+      transform: scale(1.02);
+      border-color: rgba(255,59,48,0.4);
+    }
+
+    .carousel-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ── VIDEO DEMO ───────────────────────────────── */
+    .video-wrap {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 0 40px rgba(255,59,48,0.2);
+      margin: 0 auto;
+      max-width: 600px;
+    }
+
+    .video-wrap iframe {
+      width: 100%;
+      aspect-ratio: 16/9;
+      display: block;
+      border: none;
+    }
+
+    /* ── BENEFITS ─────────────────────────────────── */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .benefit-card {
+      background: linear-gradient(145deg, rgba(255,59,48,0.06), rgba(255,59,48,0.02));
+      border: 1px solid rgba(255,59,48,0.15);
+      border-radius: 16px;
+      padding: 24px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .benefit-card:hover {
+      border-color: rgba(255,59,48,0.35);
+      transform: translateY(-2px);
+    }
+
+    .benefit-icon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .benefit-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #ffccc8;
+    }
+
+    .benefit-desc {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── SCIENCE CALLOUT ──────────────────────────── */
+    .science-box {
+      background: linear-gradient(135deg, rgba(255,59,48,0.08), rgba(180,0,0,0.04));
+      border: 1px solid rgba(255,59,48,0.25);
+      border-radius: 20px;
+      padding: 32px;
+      text-align: center;
+      margin: 40px 0;
+    }
+
+    .science-box h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #ff6b6b;
+      margin-bottom: 14px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .science-box p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    /* ── TRUST BADGES ─────────────────────────────── */
+    .trust-strip {
+      background: var(--dark2);
+      border-top: 1px solid rgba(255,59,48,0.12);
+      border-bottom: 1px solid rgba(255,59,48,0.12);
+      padding: 32px 24px;
+    }
+
+    .trust-inner {
+      max-width: 740px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 28px;
+    }
+
+    .trust-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .trust-badge .icon {
+      font-size: 1.6rem;
+    }
+
+    .trust-badge .label {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .trust-badge .label small {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    /* ── HOW TO USE ───────────────────────────────── */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .step {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--red), #aa1500);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    .step-text h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #ffccc8;
+    }
+
+    .step-text p {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── BOTTOM CTA ───────────────────────────────── */
+    .bottom-cta {
+      background: radial-gradient(ellipse at bottom, rgba(255,59,48,0.15) 0%, var(--dark) 70%);
+      padding: 80px 24px;
+      text-align: center;
+    }
+
+    .bottom-cta h2 {
+      font-size: clamp(1.8rem, 6vw, 3rem);
+      font-weight: 900;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #fff 0%, #ff6b6b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .bottom-cta p {
+      color: var(--muted);
+      margin-bottom: 40px;
+      font-size: 1rem;
+    }
+
+    .urgency {
+      display: inline-block;
+      background: rgba(255,59,48,0.1);
+      border: 1px solid rgba(255,59,48,0.3);
+      color: #ff6b6b;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 8px 20px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+
+    /* ── FOOTER ───────────────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 28px 24px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="badge">🔴 #1 Trending Wellness Device 2025</div>
+    <h1>Heal Faster.<br>Glow Brighter.<br>Feel Like New.</h1>
+    <p class="hero-sub">Clinical-grade Red + Near-Infrared Light Therapy. 660nm + 850nm dual wavelengths. Used by athletes, doctors, and biohackers worldwide.</p>
+
+    <div class="hero-img-wrap">
+      <div class="hero-img-placeholder">
+        🔴
+        <span>Product Image Loading</span>
+      </div>
+    </div>
+
+    <a href="#buy" class="cta-btn">Get Yours Now →</a>
+    <p class="price-note">⚡ <strong>Limited stock available</strong> · Free shipping · 30-day guarantee</p>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <div class="trust-strip">
+    <div class="trust-inner">
+      <div class="trust-badge">
+        <span class="icon">🛡️</span>
+        <span class="label">30-Day Guarantee<small>Full refund, no questions</small></span>
+      </div>
+      <div class="trust-badge">
+        <span class="icon">🚀</span>
+        <span class="label">Fast Shipping<small>7–14 days worldwide</small></span>
+      </div>
+      <div class="trust-badge">
+        <span class="icon">🔬</span>
+        <span class="label">Clinically Backed<small>FDA-cleared wavelengths</small></span>
+      </div>
+      <div class="trust-badge">
+        <span class="icon">⭐</span>
+        <span class="label">4.8/5 Rating<small>1,200+ happy customers</small></span>
+      </div>
+      <div class="trust-badge">
+        <span class="icon">🔒</span>
+        <span class="label">Secure Checkout<small>Stripe encrypted payment</small></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHOTO CAROUSEL -->
+  <section class="section">
+    <h2 class="section-title">See It In Action</h2>
+    <div class="carousel">
+      <div class="carousel-item">💡</div>
+      <div class="carousel-item">🔴</div>
+      <div class="carousel-item">💪</div>
+      <div class="carousel-item">🧘</div>
+    </div>
+    <p style="text-align:center; color: var(--muted); font-size:0.8rem; margin-top:12px;">
+      📸 Supplier product photos — replace placeholders with AliExpress/CJ media assets
+    </p>
+  </section>
+
+  <!-- VIDEO DEMO -->
+  <section class="section" style="padding-top:0">
+    <h2 class="section-title">Watch It Work</h2>
+    <div class="video-wrap">
+      <!-- Embed supplier product video or YouTube demo here -->
+      <iframe 
+        src="https://www.youtube.com/embed/j-PCqWxdK7c" 
+        title="Red Light Therapy Device Review & Unboxing"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+    <p style="text-align:center; color: var(--muted); font-size:0.75rem; margin-top:10px;">
+      Video: VEVOR Red Light Therapy Device Review &amp; Unboxing — <a href="https://www.youtube.com/watch?v=j-PCqWxdK7c" style="color:#ff6b6b">source</a> (replace with supplier's own video)
+    </p>
+  </section>
+
+  <!-- BENEFITS -->
+  <section class="section">
+    <h2 class="section-title">Why Red Light Therapy?</h2>
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon">⚡</div>
+        <div class="benefit-title">Faster Muscle Recovery</div>
+        <div class="benefit-desc">850nm near-infrared penetrates deep into muscle tissue, reducing inflammation and cutting recovery time by up to 40%.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">✨</div>
+        <div class="benefit-title">Skin Rejuvenation</div>
+        <div class="benefit-desc">660nm red light stimulates collagen production, reduces fine lines, and improves skin texture — visible in 4–6 weeks.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🧠</div>
+        <div class="benefit-title">Mental Clarity & Energy</div>
+        <div class="benefit-desc">Boosts mitochondrial ATP production — your body's energy currency — for sustained focus and reduced brain fog.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">😴</div>
+        <div class="benefit-title">Better Sleep</div>
+        <div class="benefit-desc">Evening sessions help regulate circadian rhythm, promoting deeper, more restorative sleep cycles naturally.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🦴</div>
+        <div class="benefit-title">Joint & Pain Relief</div>
+        <div class="benefit-desc">Used by physiotherapists worldwide for arthritis, back pain, and chronic joint issues — non-invasive and drug-free.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🏆</div>
+        <div class="benefit-title">Athletic Performance</div>
+        <div class="benefit-desc">Pre-workout sessions increase nitric oxide, improve blood flow, and prime muscles for peak performance.</div>
+      </div>
+    </div>
+
+    <div class="science-box" style="margin-top:40px">
+      <h3>🔬 The Science</h3>
+      <p>Red light therapy (photobiomodulation) has <strong>over 5,000 peer-reviewed studies</strong> demonstrating benefits for skin health, pain relief, and muscle recovery. The 660nm + 850nm wavelength combination is the most studied and effective range — the same used in clinical settings.</p>
+    </div>
+  </section>
+
+  <!-- HOW TO USE -->
+  <section class="section" style="padding-top:0">
+    <h2 class="section-title">How To Use</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">
+          <h4>Unbox & Set Up (2 minutes)</h4>
+          <p>Plug in, hang or place on stand — comes fully assembled. No tools, no tech knowledge needed.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          <h4>Position 6–12 inches from target area</h4>
+          <p>Stand or sit comfortably in front of the panel. Remove clothing from the treatment area for maximum penetration.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text">
+          <h4>Session: 10–20 minutes per area</h4>
+          <p>Use once daily. Results build over time — most users notice improvements within 2–4 weeks of consistent use.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-text">
+          <h4>Track your progress</h4>
+          <p>Take before/after photos weekly. Many customers see visible skin improvements within 30 days.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTTOM CTA -->
+  <div id="buy" class="bottom-cta">
+    <div class="urgency">⚠️ Only 23 units left at this price</div>
+    <h2>Ready to Transform<br>Your Recovery?</h2>
+    <p>Join 1,200+ customers already healing smarter.</p>
+    <a href="https://buy.stripe.com/YOUR_STRIPE_LINK" class="cta-btn" style="font-size:1.2rem; padding:20px 64px">
+      Get Yours Now — $89.99
+    </a>
+    <br><br>
+    <div class="trust-inner" style="margin-top:20px">
+      <div class="trust-badge">
+        <span class="icon">🛡️</span>
+        <span class="label">30-Day Money Back<small>Zero risk</small></span>
+      </div>
+      <div class="trust-badge">
+        <span class="icon">📦</span>
+        <span class="label">Ships in 48h<small>Tracked delivery</small></span>
+      </div>
+      <div class="trust-badge">
+        <span class="icon">💬</span>
+        <span class="label">24/7 Support<small>We're here for you</small></span>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 RedLightPro · All rights reserved</p>
+    <p style="margin-top:8px">Results may vary. Not intended to diagnose, treat, cure, or prevent any disease.</p>
+  </footer>
+
+</body>
+</html>
